@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.contactwidget"
         minSdk = 31
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     // نفس التوقيع في كل build عشان التحديث يشتغل فوق النسخة القديمة

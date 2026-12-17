@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -231,19 +232,38 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     .padding(horizontal = 12.dp),
             ) {
                 // يسار: إضافة الأسماء
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
+                        .padding(8.dp),
+                ) {
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
-                        placeholder = { Text(stringResource(R.string.picker_search)) },
-                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.picker_search),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
                         singleLine = true,
-                        shape = RoundedCornerShape(24.dp),
+                        textStyle = MaterialTheme.typography.bodyMedium,
+                        shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth(),
                     )
                     if (loading) {
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
                     }
+                    Spacer(Modifier.height(6.dp))
                     LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
                         items(filtered, key = { it.contactId }) { group ->
                             ContactGroupRow(
@@ -256,10 +276,24 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     }
                 }
 
-                Spacer(Modifier.width(12.dp))
+                // فاصل رفيع بين القائمتين
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .fillMaxHeight()
+                        .background(MaterialTheme.colorScheme.outlineVariant),
+                )
+                Spacer(Modifier.width(8.dp))
 
                 // يمين: الترتيب والحذف
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
+                        .padding(8.dp),
+                ) {
                     Text(
                         text = stringResource(R.string.picker_order_title),
                         style = MaterialTheme.typography.titleSmall,
