@@ -252,9 +252,7 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
-                        .padding(10.dp),
+                        .padding(horizontal = 12.dp),
                 ) {
                     OutlinedTextField(
                         value = query,
@@ -298,9 +296,7 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
-                        .padding(10.dp),
+                        .padding(horizontal = 12.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.picker_order_title),
