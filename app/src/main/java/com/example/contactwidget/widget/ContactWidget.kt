@@ -11,6 +11,9 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.ColorFilter
+import androidx.glance.ImageProvider
+import androidx.glance.Image
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
@@ -33,6 +36,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
@@ -113,7 +117,7 @@ private fun Header(appWidgetId: Int) {
             text = "↻",
             modifier = GlanceModifier
                 .background(GlanceTheme.colors.secondaryContainer)
-                .cornerRadius(14.dp)
+                .cornerRadius(17.dp)
                 .padding(horizontal = 10.dp, vertical = 6.dp)
                 .clickable(actionStartActivity(refreshIntent(context))),
             style = TextStyle(
@@ -123,19 +127,21 @@ private fun Header(appWidgetId: Int) {
             ),
         )
         Spacer(modifier = GlanceModifier.width(6.dp))
-        Text(
-            text = context.getString(R.string.widget_edit),
+        Box(
             modifier = GlanceModifier
+                .size(34.dp)
+                .cornerRadius(17.dp)
                 .background(GlanceTheme.colors.primaryContainer)
-                .cornerRadius(14.dp)
-                .padding(horizontal = 12.dp, vertical = 6.dp)
                 .clickable(actionStartActivity(pickerIntent(context, appWidgetId))),
-            style = TextStyle(
-                color = GlanceTheme.colors.onPrimaryContainer,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-            ),
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                provider = ImageProvider(R.drawable.ic_edit),
+                contentDescription = context.getString(R.string.widget_edit),
+                colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimaryContainer),
+                modifier = GlanceModifier.size(18.dp),
+            )
+        }
     }
 }
 

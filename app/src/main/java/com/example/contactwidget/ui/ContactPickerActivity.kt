@@ -230,14 +230,17 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 20.dp),
                 )
-                SelectedList(
-                    list = selected,
-                    onMove = move,
-                    onRemove = { item -> selected.remove(item) },
-                )
+                Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    SelectedList(
+                        list = selected,
+                        onMove = move,
+                        onRemove = { item -> selected.remove(item) },
+                    )
+                }
                 Spacer(Modifier.height(8.dp))
             }
 
+            Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
@@ -269,6 +272,7 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     )
                 }
             }
+            }
         }
     }
 }
@@ -285,7 +289,7 @@ private fun SelectedList(
     var dragId by remember { mutableStateOf<Long?>(null) }
     var dragOffset by remember { mutableStateOf(0f) }
 
-    LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = ROW_HEIGHT * 4)) {
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
         items(list, key = { it.id }) { item ->
             val isDragging = dragId == item.id
             Row(
