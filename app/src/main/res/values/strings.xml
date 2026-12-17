@@ -23,4 +23,5 @@
     <string name="picker_empty_selected">Selected names appear here</string>
     <string name="picker_tab_add">Add contacts</string>
     <string name="picker_tab_order">Order (%1$d)</string>
+    <string name="picker_tab_settings">Settings</string>
 </resources>

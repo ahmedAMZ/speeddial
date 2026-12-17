@@ -51,6 +51,7 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -155,8 +156,9 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
         }
     }
 
-    fun isChecked(number: ContactItem): Boolean =
-        selected.any { it.id == number.id && it.number == number.number }
+    val selectedKeys by remember { derivedStateOf { selected.mapTo(HashSet()) { pickKey(it) } } }
+
+    fun isChecked(number: ContactItem): Boolean = pickKey(number) in selectedKeys
 
     val toggle: (ContactItem) -> Unit = { number ->
         if (isChecked(number)) {
@@ -218,16 +220,6 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                 )
             }
 
-            Stepper(stringResource(R.string.picker_columns), columns, 1, WidgetPrefs.MAX_COLUMNS) { columns = it }
-            Stepper(stringResource(R.string.picker_rows), rows, 1, WidgetPrefs.MAX_ROWS) { rows = it }
-            Text(
-                text = stringResource(R.string.picker_slots, columns * rows),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
-            Spacer(Modifier.height(8.dp))
-
             TabRow(
                 selectedTabIndex = tab,
                 containerColor = MaterialTheme.colorScheme.surface,
@@ -242,6 +234,11 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     selected = tab == 1,
                     onClick = { tab = 1 },
                     text = { Text(stringResource(R.string.picker_tab_order, selected.size)) },
+                )
+                Tab(
+                    selected = tab == 2,
+                    onClick = { tab = 2 },
+                    text = { Text(stringResource(R.string.picker_tab_settings)) },
                 )
             }
             Spacer(Modifier.height(8.dp))
@@ -283,14 +280,14 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                         items(filtered, key = { it.contactId }) { group ->
                             ContactGroupRow(
                                 group = group,
-                                isChecked = { number -> isChecked(number) },
+                                checkedKeys = selectedKeys,
                                 canAdd = selected.size < WidgetPrefs.MAX_CONTACTS,
                                 onToggle = toggle,
                             )
                         }
                     }
                 }
-            } else {
+            } else if (tab == 1) {
                 // النافذة التانية: الترتيب والحذف
                 Column(
                     modifier = Modifier
@@ -324,8 +321,24 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                         )
                     }
                 }
+            } else {
+                // النافذة التالتة: الإعدادات
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp),
+                ) {
+                    Stepper(stringResource(R.string.picker_columns), columns, 1, WidgetPrefs.MAX_COLUMNS) { columns = it }
+                    Stepper(stringResource(R.string.picker_rows), rows, 1, WidgetPrefs.MAX_ROWS) { rows = it }
+                    Text(
+                        text = stringResource(R.string.picker_slots, columns * rows),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+                    )
+                }
             }
-
         }
     }
 }
@@ -421,7 +434,7 @@ private fun SelectedList(
 @Composable
 private fun ContactGroupRow(
     group: ContactGroup,
-    isChecked: (ContactItem) -> Boolean,
+    checkedKeys: Set<String>,
     canAdd: Boolean,
     onToggle: (ContactItem) -> Unit,
 ) {
@@ -433,7 +446,7 @@ private fun ContactGroupRow(
             overflow = TextOverflow.Ellipsis,
         )
         group.numbers.forEach { number ->
-            val checked = isChecked(number)
+            val checked = pickKey(number) in checkedKeys
             val enabled = checked || canAdd
             Row(
                 modifier = Modifier
@@ -557,6 +570,8 @@ private fun ContactAvatar(item: ContactItem, size: Dp, modifier: Modifier = Modi
         }
     }
 }
+
+private fun pickKey(item: ContactItem): String = "${item.id}|${item.number}"
 
 private fun hasRequiredPermissions(context: Context): Boolean =
     listOf(Manifest.permission.READ_CONTACTS, Manifest.permission.CALL_PHONE).all {
