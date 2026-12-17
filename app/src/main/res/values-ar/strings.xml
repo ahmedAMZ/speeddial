@@ -19,4 +19,6 @@
     <string name="picker_order_hint">ترتيب الظهور في الويدجيت: استخدم ◀ ▶ عشان تحرك الأسماء</string>
     <string name="picker_drag_hint">اسحب ≡ لتغيير الترتيب · ✕ للحذف</string>
     <string name="picker_remove">حذف</string>
+    <string name="picker_order_title">ترتيب المختار</string>
+    <string name="picker_empty_selected">الأسماء المختارة هتظهر هنا</string>
 </resources>

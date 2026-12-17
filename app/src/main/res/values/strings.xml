@@ -19,4 +19,6 @@
     <string name="picker_order_hint">Order on the widget: use ◀ ▶ to move names</string>
     <string name="picker_drag_hint">Drag ≡ to reorder · ✕ to remove</string>
     <string name="picker_remove">Remove</string>
+    <string name="picker_order_title">Selected order</string>
+    <string name="picker_empty_selected">Selected names appear here</string>
 </resources>

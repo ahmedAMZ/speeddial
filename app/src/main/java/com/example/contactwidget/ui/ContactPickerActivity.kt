@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -223,55 +224,68 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
             )
             Spacer(Modifier.height(8.dp))
 
-            if (selected.isNotEmpty()) {
-                Text(
-                    text = stringResource(R.string.picker_drag_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-                Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    SelectedList(
-                        list = selected,
-                        onMove = move,
-                        onRemove = { item -> selected.remove(item) },
-                    )
-                }
-                Spacer(Modifier.height(8.dp))
-            }
-
-            Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text(stringResource(R.string.picker_search)) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                singleLine = true,
-                shape = RoundedCornerShape(28.dp),
+            Row(
                 modifier = Modifier
+                    .weight(1f)
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-            )
-            Spacer(Modifier.height(8.dp))
-
-            if (loading) {
-                LinearProgressIndicator(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp),
-                )
-            }
-
-            LazyColumn(modifier = Modifier.weight(1f)) {
-                items(filtered, key = { it.contactId }) { group ->
-                    ContactGroupRow(
-                        group = group,
-                        isChecked = { number -> isChecked(number) },
-                        canAdd = selected.size < WidgetPrefs.MAX_CONTACTS,
-                        onToggle = toggle,
+                    .padding(horizontal = 12.dp),
+            ) {
+                // يسار: إضافة الأسماء
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = { Text(stringResource(R.string.picker_search)) },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier.fillMaxWidth(),
                     )
+                    if (loading) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+                    }
+                    LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                        items(filtered, key = { it.contactId }) { group ->
+                            ContactGroupRow(
+                                group = group,
+                                isChecked = { number -> isChecked(number) },
+                                canAdd = selected.size < WidgetPrefs.MAX_CONTACTS,
+                                onToggle = toggle,
+                            )
+                        }
+                    }
                 }
-            }
+
+                Spacer(Modifier.width(12.dp))
+
+                // يمين: الترتيب والحذف
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    Text(
+                        text = stringResource(R.string.picker_order_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = stringResource(R.string.picker_drag_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    if (selected.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.picker_empty_selected),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        SelectedList(
+                            list = selected,
+                            onMove = move,
+                            onRemove = { item -> selected.remove(item) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
             }
         }
     }
@@ -283,13 +297,14 @@ private fun SelectedList(
     list: List<ContactItem>,
     onMove: (Int, Int) -> Unit,
     onRemove: (ContactItem) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
     val rowPx = with(density) { ROW_HEIGHT.toPx() }
     var dragId by remember { mutableStateOf<Long?>(null) }
     var dragOffset by remember { mutableStateOf(0f) }
 
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(modifier = modifier.fillMaxWidth()) {
         items(list, key = { it.id }) { item ->
             val isDragging = dragId == item.id
             Row(
@@ -363,7 +378,7 @@ private fun SelectedList(
     }
 }
 
-/** صف جهة واحدة: الاسم مرة واحدة، وتحته كل أرقامها كل رقم باختيار مستقل */
+/** صف جهة واحدة: الاسم، وتحته كل أرقامها، كل رقم باختيار مستقل */
 @Composable
 private fun ContactGroupRow(
     group: ContactGroup,
@@ -371,39 +386,32 @@ private fun ContactGroupRow(
     canAdd: Boolean,
     onToggle: (ContactItem) -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.Top,
-    ) {
-        ContactAvatar(item = group.numbers.first(), size = 44.dp)
-        Spacer(Modifier.width(14.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = group.name,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            group.numbers.forEach { number ->
-                val checked = isChecked(number)
-                val enabled = checked || canAdd
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = enabled) { onToggle(number) }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = number.number,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
-                }
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        Text(
+            text = group.name,
+            style = MaterialTheme.typography.titleSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        group.numbers.forEach { number ->
+            val checked = isChecked(number)
+            val enabled = checked || canAdd
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = enabled) { onToggle(number) }
+                    .padding(vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = number.number,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
             }
         }
     }
