@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Speed Dial</string>
+    <string name="widget_label">Speed Dial</string>
+    <string name="widget_description">أهم جهات الاتصال في ويدجيت واحد، واتصال بضغطة</string>
+    <string name="widget_title">Speed Dial</string>
+    <string name="widget_edit">تعديل</string>
+    <string name="widget_empty">اضغط لاختيار جهات الاتصال</string>
+    <string name="picker_title">اختر جهات الاتصال</string>
+    <string name="picker_selected_count">المختار: %1$d</string>
+    <string name="picker_columns">عدد الأعمدة</string>
+    <string name="picker_rows">عدد الصفوف</string>
+    <string name="picker_slots">ظاهر في الويدجيت: %1$d · اسحب لتشوف الباقي</string>
+    <string name="picker_search">ابحث بالاسم أو الرقم</string>
+    <string name="picker_save">حفظ الويدجيت (%1$d)</string>
+    <string name="perm_title">محتاجين نوصل لجهات الاتصال عشان نقدر نتصل</string>
+    <string name="perm_body">الصلاحيات دي بس عشان الويدجيت يشتغل</string>
+    <string name="perm_grant">امنح الصلاحيات</string>
+    <string name="picker_order_hint">ترتيب الظهور في الويدجيت: استخدم ◀ ▶ عشان تحرك الأسماء</string>
+    <string name="picker_drag_hint">اسحب ≡ لتغيير الترتيب · ✕ للحذف</string>
+    <string name="picker_remove">حذف</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Speed Dial</string>
+    <string name="widget_label">Speed Dial</string>
+    <string name="widget_description">Your favorite contacts in one widget, one tap to call</string>
+    <string name="widget_title">Speed Dial</string>
+    <string name="widget_edit">Edit</string>
+    <string name="widget_empty">Tap to choose contacts</string>
+    <string name="picker_title">Choose contacts</string>
+    <string name="picker_selected_count">Selected: %1$d</string>
+    <string name="picker_columns">Columns</string>
+    <string name="picker_rows">Rows</string>
+    <string name="picker_slots">Visible at once: %1$d · scroll the widget for more</string>
+    <string name="picker_search">Search by name or number</string>
+    <string name="picker_save">Save widget (%1$d)</string>
+    <string name="perm_title">We need access to contacts to make calls</string>
+    <string name="perm_body">These permissions are only used for this widget</string>
+    <string name="perm_grant">Grant permissions</string>
+    <string name="picker_order_hint">Order on the widget: use ◀ ▶ to move names</string>
+    <string name="picker_drag_hint">Drag ≡ to reorder · ✕ to remove</string>
+    <string name="picker_remove">Remove</string>
+</resources>
