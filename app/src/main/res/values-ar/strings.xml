@@ -21,4 +21,6 @@
     <string name="picker_remove">حذف</string>
     <string name="picker_order_title">ترتيب المختار</string>
     <string name="picker_empty_selected">الأسماء المختارة هتظهر هنا</string>
+    <string name="picker_tab_add">إضافة جهات اتصال</string>
+    <string name="picker_tab_order">الترتيب (%1$d)</string>
 </resources>

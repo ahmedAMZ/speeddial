@@ -46,6 +46,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -143,6 +145,7 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
     var columns by remember { mutableStateOf(WidgetPrefs.loadColumns(context, widgetId)) }
     var rows by remember { mutableStateOf(WidgetPrefs.loadRows(context, widgetId)) }
     var query by remember { mutableStateOf("") }
+    var tab by remember { mutableStateOf(0) }
 
     val filtered = remember(groups, query) {
         val q = query.trim()
@@ -225,19 +228,33 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
             )
             Spacer(Modifier.height(8.dp))
 
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp),
+            TabRow(
+                selectedTabIndex = tab,
+                containerColor = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.padding(horizontal = 12.dp),
             ) {
-                // يسار: إضافة الأسماء
+                Tab(
+                    selected = tab == 0,
+                    onClick = { tab = 0 },
+                    text = { Text(stringResource(R.string.picker_tab_add)) },
+                )
+                Tab(
+                    selected = tab == 1,
+                    onClick = { tab = 1 },
+                    text = { Text(stringResource(R.string.picker_tab_order, selected.size)) },
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+
+            if (tab == 0) {
+                // النافذة الأولى: البحث وإضافة الأسماء
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight()
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
                         .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
-                        .padding(8.dp),
+                        .padding(10.dp),
                 ) {
                     OutlinedTextField(
                         value = query,
@@ -275,24 +292,15 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                         }
                     }
                 }
-
-                // فاصل رفيع بين القائمتين
-                Spacer(Modifier.width(8.dp))
-                Box(
-                    modifier = Modifier
-                        .width(1.dp)
-                        .fillMaxHeight()
-                        .background(MaterialTheme.colorScheme.outlineVariant),
-                )
-                Spacer(Modifier.width(8.dp))
-
-                // يمين: الترتيب والحذف
+            } else {
+                // النافذة التانية: الترتيب والحذف
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight()
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
                         .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
-                        .padding(8.dp),
+                        .padding(10.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.picker_order_title),
@@ -304,7 +312,7 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     if (selected.isEmpty()) {
                         Text(
                             text = stringResource(R.string.picker_empty_selected),
@@ -321,6 +329,7 @@ private fun PickerScreen(widgetId: Int, onSave: (List<ContactItem>, Int, Int) ->
                     }
                 }
             }
+
         }
     }
 }

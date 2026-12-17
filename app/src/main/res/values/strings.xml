@@ -21,4 +21,6 @@
     <string name="picker_remove">Remove</string>
     <string name="picker_order_title">Selected order</string>
     <string name="picker_empty_selected">Selected names appear here</string>
+    <string name="picker_tab_add">Add contacts</string>
+    <string name="picker_tab_order">Order (%1$d)</string>
 </resources>
